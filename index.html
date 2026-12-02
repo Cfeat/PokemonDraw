@@ -1,6 +1,12 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
+<script>
+/* Cloudflare 边缘已提供有效证书，但没开「始终使用 HTTPS」，这里自行把 http 访问跳到 https */
+if (location.protocol === 'http:' && /(^|\.)cfeat\.cc\.cd$/.test(location.hostname)) {
+  location.replace('https://' + location.host + location.pathname + location.search + location.hash);
+}
+</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
