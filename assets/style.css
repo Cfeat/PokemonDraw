@@ -861,3 +861,250 @@ dialog::backdrop{background:rgba(28,26,20,.45);backdrop-filter:blur(3px)}
   .hand[data-n="1"] .pcard{width:min(72vw,300px)}
   .inv-item{grid-template-columns:40px auto auto;gap:8px;padding-right:10px}
 }
+
+/* ============================================================
+   翻牌特效：幻之（每只专属）> 传说 > 形态；异色闪光可叠加
+   ============================================================ */
+.xp-pop.is-dup{color:#6d6a5f;background:#f1eee5;border-color:#cfc9b8}
+
+/* 全屏闪光与手牌震动 */
+.flash.gold{background:radial-gradient(circle at 50% 46%, rgba(255,240,190,.95) 0%, rgba(242,193,78,.5) 30%, rgba(242,193,78,0) 64%)}
+.flash.prism{background:radial-gradient(circle at 50% 46%, rgba(255,255,255,.95) 0%, rgba(255,150,215,.55) 20%, rgba(140,200,255,.4) 38%, rgba(170,255,200,0) 66%)}
+.flash.gold.on,.flash.prism.on{animation:flashOut 1.2s ease-out}
+.hand.quake{animation:quake .55s cubic-bezier(.36,.07,.19,.97)}
+@keyframes quake{
+  10%,90%{transform:translate(-1px,0)}20%,80%{transform:translate(3px,1px)}
+  30%,50%,70%{transform:translate(-5px,-1px)}40%,60%{transform:translate(5px,1px)}
+}
+
+/* 卡背后的旋转光芒 */
+.pc-rays{
+  position:absolute;inset:-32%;z-index:-1;pointer-events:none;opacity:0;border-radius:50%;
+  -webkit-mask:radial-gradient(circle, #000 16%, transparent 68%);mask:radial-gradient(circle, #000 16%, transparent 68%);
+}
+.pcard[data-fx="legend"] .pc-rays{background:repeating-conic-gradient(rgba(255,214,110,.8) 0deg 6deg, rgba(255,214,110,0) 6deg 20deg)}
+.pcard[data-fx="myth"] .pc-rays{background:repeating-conic-gradient(rgba(255,130,205,.75) 0deg 5deg, transparent 5deg 15deg, rgba(130,195,255,.75) 15deg 20deg, transparent 20deg 30deg, rgba(160,255,190,.7) 30deg 35deg, transparent 35deg 45deg)}
+.pcard.flipped .pc-rays{animation:raysIn .9s .35s ease-out forwards, raysSpin 16s .35s linear infinite}
+.pcard.flipped[data-fx="myth"] .pc-rays{animation:raysIn .9s .35s ease-out forwards, raysSpin 10s .35s linear infinite reverse}
+@keyframes raysIn{from{opacity:0;scale:.35}to{opacity:1;scale:1}}
+@keyframes raysSpin{to{rotate:360deg}}
+
+/* 卡框：传说流金、幻之流彩、形态紫晶、异色淡金 */
+.pcard.flipped[data-fx="legend"] .face.front{background:linear-gradient(135deg,#b8862f,#ffe9a8 25%,#c89b3c 50%,#fff3c4 75%,#b8862f);background-size:300% 300%;animation:holoShift 4s linear infinite}
+.pcard.flipped[data-fx="myth"] .face.front{background:linear-gradient(120deg,#ff7ac8,#ffd36b,#7dffb5,#5ac8ff,#b07cff,#ff7ac8);background-size:300% 300%;animation:holoShift 3s linear infinite}
+.pcard.flipped[data-fx="form"] .face.front{background:linear-gradient(135deg,#6a4fb0,#d8c8ff 50%,#6a4fb0);background-size:300% 300%;animation:holoShift 5s linear infinite}
+.pcard.flipped.shiny:not([data-fx]) .face.front{background:linear-gradient(135deg,#d8b45c,#fff3c4 50%,#d8b45c);background-size:300% 300%;animation:holoShift 5s linear infinite}
+@keyframes holoShift{to{background-position:150% 50%}}
+
+/* 幻之与异色的全息流光 */
+.pcard.flipped[data-fx="myth"] .face.front::after,.pcard.flipped.shiny .face.front::after{
+  background:linear-gradient(125deg, transparent 12%, rgba(255,90,200,.35) 28%, rgba(255,230,90,.3) 40%, rgba(90,230,255,.35) 52%, rgba(160,110,255,.3) 64%, transparent 80%);
+  background-size:300% 300%;mix-blend-mode:color-dodge;opacity:.55;animation:holoShift 3.4s linear infinite;
+}
+
+/* 外发光：传说金色呼吸，幻之彩色轮转 */
+.pcard.flipped[data-fx="legend"]{animation:legendGlow 2.6s .4s ease-in-out infinite}
+.pcard.flipped[data-fx="myth"]{animation:mythGlow 3s .4s linear infinite}
+@keyframes legendGlow{
+  0%,100%{filter:drop-shadow(0 0 12px rgba(242,193,78,.8)) drop-shadow(0 0 30px rgba(242,193,78,.55))}
+  50%{filter:drop-shadow(0 0 18px rgba(255,220,120,1)) drop-shadow(0 0 46px rgba(242,193,78,.75))}
+}
+@keyframes mythGlow{
+  0%,100%{filter:drop-shadow(0 0 14px rgba(255,122,200,.9)) drop-shadow(0 0 36px rgba(176,124,255,.7))}
+  33%{filter:drop-shadow(0 0 14px rgba(90,200,255,.9)) drop-shadow(0 0 36px rgba(125,255,181,.6))}
+  66%{filter:drop-shadow(0 0 14px rgba(255,211,107,.9)) drop-shadow(0 0 36px rgba(255,122,200,.6))}
+}
+
+/* 「传说降临 / 幻之现身」印章 */
+.pc-banner{
+  position:absolute;left:50%;top:60%;z-index:7;pointer-events:none;white-space:nowrap;opacity:0;
+  transform:translate(-50%,-50%) rotate(-6deg);
+  font:700 clamp(11px,7.2cqw,22px)/1 var(--font-serif);letter-spacing:.3em;padding:.55em .7em .55em 1em;border-radius:4px;
+  color:#3a2604;background:linear-gradient(90deg,#f0cf6e,#fff4c9 50%,#e2b043);
+  box-shadow:0 10px 26px -10px rgba(120,80,10,.85), inset 0 0 0 1px rgba(255,255,255,.65);
+}
+.pcard[data-fx="myth"] .pc-banner{
+  color:#fff;text-shadow:0 1px 2px rgba(70,0,70,.45);
+  background:linear-gradient(90deg,#ff7ac8,#9b7bff,#5ac8ff,#7dffb5,#ff7ac8);background-size:200% 100%;
+}
+.pcard.flipped .pc-banner{animation:bannerIn 2.4s .55s var(--ease) forwards}
+.pcard.flipped[data-fx="myth"] .pc-banner{animation:bannerIn 2.8s .55s var(--ease) forwards, bannerHue 1.4s linear infinite}
+@keyframes bannerIn{
+  0%{opacity:0;transform:translate(-50%,-50%) rotate(-6deg) scale(1.9)}
+  14%{opacity:1;transform:translate(-50%,-50%) rotate(-6deg) scale(.94)}
+  22%{transform:translate(-50%,-50%) rotate(-6deg) scale(1.04)}
+  78%{opacity:1;transform:translate(-50%,-50%) rotate(-6deg) scale(1)}
+  100%{opacity:0;transform:translate(-50%,-64%) rotate(-6deg) scale(1)}
+}
+@keyframes bannerHue{to{background-position:200% 0}}
+
+/* 粒子层：位于插画区，精灵之后；异色星光在精灵之前 */
+.fx-layer{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+.fx-layer.fx-shiny{z-index:2}
+.fx-p{
+  position:absolute;left:var(--x);top:var(--y);opacity:0;font-style:normal;line-height:1;
+  width:calc(var(--s) * 6cqw);height:calc(var(--s) * 6cqw);margin:calc(var(--s) * -3cqw) 0 0 calc(var(--s) * -3cqw);
+  display:grid;place-items:center;color:var(--pc);font-size:calc(var(--s) * 8cqw);
+}
+.fx-dot{border-radius:50%;background:radial-gradient(circle,#fff 0 16%,var(--pc) 42%,transparent 70%)}
+.fx-dust{border-radius:50%;width:calc(var(--s) * 3.4cqw);height:calc(var(--s) * 3.4cqw);background:radial-gradient(circle,#fff 0 20%,var(--pc) 48%,transparent 72%)}
+.fx-bubble{border-radius:50%;border:max(1px,.6cqw) solid var(--pc);background:radial-gradient(circle at 32% 30%,rgba(255,255,255,.95) 0 12%,transparent 30%),color-mix(in srgb,var(--pc) 16%,transparent)}
+.fx-leaf{border-radius:0 85% 0 85%;background:linear-gradient(135deg,var(--pc),color-mix(in srgb,var(--pc) 55%,#0d2a10))}
+.fx-petal{border-radius:85% 0 85% 0;height:calc(var(--s) * 4.4cqw);background:radial-gradient(circle at 30% 30%,#fff,var(--pc) 62%)}
+.fx-star{text-shadow:0 0 5px #fff,0 0 12px var(--pc)}
+.fx-note{font-weight:700;text-shadow:0 0 5px #fff,0 0 10px var(--pc)}
+.fx-gear{font-size:calc(var(--s) * 10cqw);text-shadow:0 0 4px rgba(255,255,255,.85)}
+.fx-smoke{border-radius:50%;width:calc(var(--s) * 16cqw);height:calc(var(--s) * 16cqw);margin:calc(var(--s) * -8cqw) 0 0 calc(var(--s) * -8cqw);background:radial-gradient(circle,color-mix(in srgb,var(--pc) 75%,transparent),transparent 70%);filter:blur(1.2cqw)}
+.fx-ring{border-radius:50%;width:calc(var(--s) * 10cqw);height:calc(var(--s) * 10cqw);border:max(1.5px,.8cqw) solid var(--pc);box-shadow:0 0 8px var(--pc),inset 0 0 6px var(--pc)}
+.fx-flame{height:calc(var(--s) * 9cqw);border-radius:50% 50% 45% 45% / 62% 62% 38% 38%;background:radial-gradient(circle at 50% 72%,#fff 0 12%,var(--pc) 46%,transparent 74%)}
+.fx-slash{width:calc(var(--s) * 26cqw);height:max(2px,.9cqw);margin-left:calc(var(--s) * -13cqw);border-radius:99px;background:linear-gradient(90deg,transparent,var(--pc),#fff,var(--pc),transparent);rotate:-35deg}
+.fx-laser{left:0;width:100%;height:max(1.5px,.6cqw);margin:0;background:linear-gradient(90deg,transparent,var(--pc) 20%,#fff 50%,var(--pc) 80%,transparent);box-shadow:0 0 8px var(--pc)}
+.fx-diamond{width:calc(var(--s) * 4.6cqw);height:calc(var(--s) * 4.6cqw);rotate:45deg;background:linear-gradient(135deg,#fff,var(--pc));box-shadow:0 0 8px var(--pc)}
+.fx-bolt{width:calc(var(--s) * 6cqw);height:calc(var(--s) * 12cqw);background:linear-gradient(var(--pc),#fff);clip-path:polygon(58% 0,8% 56%,44% 56%,30% 100%,92% 40%,56% 40%,76% 0)}
+.fx-hex{width:calc(var(--s) * 6cqw);height:calc(var(--s) * 6cqw);background:radial-gradient(circle,transparent 0 26%,var(--pc) 28%);clip-path:polygon(25% 4%,75% 4%,100% 50%,75% 96%,25% 96%,0 50%)}
+
+/* 粒子运动 */
+.fx-m-orbit,.fx-m-swirl,.fx-m-burst{left:50%;top:46%}
+.pcard.flipped .fx-m-rise{animation:fxRise var(--t) var(--d) ease-out infinite}
+.pcard.flipped .fx-m-fall{animation:fxFall var(--t) var(--d) ease-in-out infinite}
+.pcard.flipped .fx-m-orbit{animation:fxIn .6s .5s forwards, fxOrbit calc(var(--t) * 2) .5s linear infinite}
+.pcard.flipped .fx-m-swirl{animation:fxSwirl var(--t) var(--d) ease-in infinite}
+.pcard.flipped .fx-m-burst{animation:fxBurst var(--t) var(--d) ease-out infinite}
+.pcard.flipped .fx-m-zap{animation:fxZap var(--t) var(--d) linear infinite}
+.pcard.flipped .fx-laser.fx-m-zap{animation:fxScan var(--t) var(--d) ease-in-out infinite}
+.pcard.flipped .fx-m-twinkle{animation:fxTwinkle calc(var(--t) * .7) var(--d) ease-in-out infinite}
+@keyframes fxIn{to{opacity:1}}
+@keyframes fxRise{0%{opacity:0;transform:translateY(16cqw) scale(.6)}20%{opacity:1}100%{opacity:0;transform:translateY(-42cqw) scale(1.1)}}
+@keyframes fxFall{
+  0%{opacity:0;transform:translate(0,-40cqw) rotate(var(--rz))}
+  15%{opacity:1}
+  50%{transform:translate(6cqw,-4cqw) rotate(calc(var(--rz) + 180deg))}
+  100%{opacity:0;transform:translate(-4cqw,32cqw) rotate(calc(var(--rz) + 360deg))}
+}
+@keyframes fxOrbit{
+  from{transform:rotate(var(--a0)) translateX(var(--rad)) rotate(calc(-1 * var(--a0)))}
+  to{transform:rotate(calc(var(--a0) + 360deg)) translateX(var(--rad)) rotate(calc(-1 * var(--a0) - 360deg))}
+}
+@keyframes fxSwirl{
+  0%{opacity:0;transform:rotate(var(--a0)) translateX(calc(var(--rad) * 1.4)) rotate(var(--rz))}
+  20%{opacity:1}
+  100%{opacity:0;transform:rotate(calc(var(--a0) + 300deg)) translateX(calc(var(--rad) * .25)) rotate(calc(var(--rz) + 360deg))}
+}
+@keyframes fxBurst{
+  0%{opacity:0;transform:rotate(var(--a0)) translateX(0) scale(.3)}
+  20%{opacity:1}
+  100%{opacity:0;transform:rotate(var(--a0)) translateX(calc(var(--rad) * 1.5)) scale(1)}
+}
+@keyframes fxZap{0%,34%,100%{opacity:0;transform:scale(.6)}4%{opacity:1;transform:scale(1.1)}10%{opacity:.15}16%{opacity:1;transform:scale(1)}26%{opacity:0}}
+@keyframes fxScan{0%{opacity:0;top:4%}10%{opacity:1}90%{opacity:1}100%{opacity:0;top:96%}}
+@keyframes fxTwinkle{0%,100%{opacity:0;transform:scale(.2) rotate(0)}50%{opacity:1;transform:scale(1) rotate(90deg)}}
+
+/* 形态：剪影 → 变身，紫色法阵扩散 */
+.fx-morph-ring{
+  position:absolute;left:50%;top:46%;width:44cqw;height:44cqw;margin:-22cqw 0 0 -22cqw;border-radius:50%;opacity:0;
+  border:max(1.5px,.8cqw) dashed #8a6be0;box-shadow:0 0 14px rgba(138,107,224,.6),inset 0 0 14px rgba(138,107,224,.5);
+}
+.pcard.flipped .fx-morph-ring{animation:morphRing 1.5s .45s ease-out forwards}
+@keyframes morphRing{0%{opacity:0;transform:scale(.3) rotate(0)}30%{opacity:1}100%{opacity:0;transform:scale(1.6) rotate(180deg)}}
+.pcard.flipped[data-a="morph"] .dc-sprite{animation:aMorph 1.2s .45s both}
+@keyframes aMorph{
+  0%{transform:scale(.7);filter:brightness(0) drop-shadow(0 0 0 #8a6be0)}
+  45%{transform:scale(1.1);filter:brightness(0) drop-shadow(0 0 10px #a98bff)}
+  62%{transform:scale(.96);filter:brightness(2.2) drop-shadow(0 0 14px #c9b6ff)}
+  100%{transform:none;filter:drop-shadow(0 6px 8px rgba(50,38,8,.2))}
+}
+
+/* 传说：自上而下降临 + 金色光环呼吸 */
+.pcard.flipped[data-a="legend"] .dc-sprite{animation:aLegendIn .8s .45s cubic-bezier(.2,1.4,.4,1) both, aLegendAura 2.6s 1.25s ease-in-out infinite}
+@keyframes aLegendIn{
+  0%{opacity:0;transform:translateY(-34%) scale(1.5);filter:brightness(3)}
+  60%{opacity:1}
+  100%{opacity:1;transform:none;filter:drop-shadow(0 0 6px rgba(242,193,78,.85))}
+}
+@keyframes aLegendAura{
+  0%,100%{transform:none;filter:drop-shadow(0 0 4px rgba(242,193,78,.75)) drop-shadow(0 6px 8px rgba(50,38,8,.2))}
+  50%{transform:translateY(-2.5%);filter:drop-shadow(0 0 14px rgba(255,214,110,1)) drop-shadow(0 6px 8px rgba(50,38,8,.2))}
+}
+
+/* 幻之：统一的现身动画，之后接每只专属的小动画 */
+@keyframes aMythIn{
+  0%{opacity:0;transform:scale(.2) rotate(-25deg);filter:brightness(4) drop-shadow(0 0 20px #fff)}
+  60%{opacity:1;transform:scale(1.12) rotate(4deg)}
+  100%{opacity:1;transform:none;filter:drop-shadow(0 0 8px var(--fx-c)) drop-shadow(0 6px 8px rgba(50,38,8,.2))}
+}
+.pcard.flipped[data-a="mew"] .dc-sprite{animation:aMythIn .9s .45s both, aMew 3.2s 1.35s ease-in-out infinite}
+.pcard.flipped[data-a="timewarp"] .dc-sprite{animation:aMythIn .9s .45s both, aTimewarp 2.6s 1.35s ease-in-out infinite}
+.pcard.flipped[data-a="wish"] .dc-sprite{animation:aMythIn .9s .45s both, aWish 3s 1.35s ease-in-out infinite}
+.pcard.flipped[data-a="glitch"] .dc-sprite{animation:aMythIn .9s .45s both, aGlitch 2.4s 1.35s linear infinite}
+.pcard.flipped[data-a="swim"] .dc-sprite{animation:aMythIn .9s .45s both, aSwim 2.8s 1.35s ease-in-out infinite}
+.pcard.flipped[data-a="shade"] .dc-sprite{animation:aMythIn .9s .45s both, aShade 3s 1.35s ease-in-out infinite}
+.pcard.flipped[data-a="hop"] .dc-sprite{animation:aMythIn .9s .45s both, aHop 1.8s 1.35s ease-in-out infinite;transform-origin:50% 100%}
+.pcard.flipped[data-a="ascend"] .dc-sprite{animation:aMythIn .9s .45s both, aAscend 3.4s 1.35s ease-in-out infinite}
+.pcard.flipped[data-a="victory"] .dc-sprite{animation:aMythIn .9s .45s both, aVictory 1.6s 1.35s ease-in-out infinite;transform-origin:50% 100%}
+.pcard.flipped[data-a="lunge"] .dc-sprite{animation:aMythIn .9s .45s both, aLunge 2.2s 1.35s ease-in-out infinite}
+.pcard.flipped[data-a="dance"] .dc-sprite{animation:aMythIn .9s .45s both, aDance 2.4s 1.35s ease-in-out infinite}
+.pcard.flipped[data-a="scan"] .dc-sprite{animation:aMythIn .9s .45s both, aScan 2s 1.35s ease-in-out infinite}
+.pcard.flipped[data-a="shimmer"] .dc-sprite{animation:aMythIn .9s .45s both, aShimmer 2.6s 1.35s ease-in-out infinite}
+.pcard.flipped[data-a="portal"] .dc-sprite{animation:aMythIn .9s .45s both, aPortal 3s 1.35s ease-in-out infinite}
+.pcard.flipped[data-a="tremble"] .dc-sprite{animation:aMythIn .9s .45s both, aTremble 2s 1.35s ease-in-out infinite}
+.pcard.flipped[data-a="tick"] .dc-sprite{animation:aMythIn .9s .45s both, aTick 2.4s 1.35s cubic-bezier(.7,0,.3,1) infinite}
+.pcard.flipped[data-a="dash"] .dc-sprite{animation:aMythIn .9s .45s both, aDash 2.4s 1.35s ease-in-out infinite}
+.pcard.flipped[data-a="jitter"] .dc-sprite{animation:aMythIn .9s .45s both, aJitter 1.6s 1.35s linear infinite}
+.pcard.flipped[data-a="wobble"] .dc-sprite{animation:aMythIn .9s .45s both, aWobble 1.8s 1.35s ease-in-out infinite;transform-origin:50% 100%}
+.pcard.flipped[data-a="swing"] .dc-sprite{animation:aMythIn .9s .45s both, aSwing 2.4s 1.35s ease-in-out infinite;transform-origin:50% 0}
+.pcard.flipped[data-a="rock"] .dc-sprite{animation:aMythIn .9s .45s both, aRock 2.2s 1.35s ease-in-out infinite;transform-origin:50% 100%}
+/* 梦幻：调皮地转身漂浮 */
+@keyframes aMew{0%,100%{transform:translateY(0) rotate(0)}25%{transform:translateY(-8%) rotate(-6deg)}50%{transform:translateY(-3%) scaleX(-1)}75%{transform:translateY(-9%) rotate(6deg) scaleX(-1)}}
+/* 时拉比：穿越时间的闪烁残影 */
+@keyframes aTimewarp{0%,44%,64%,100%{opacity:1;transform:none}50%{opacity:.25;transform:translateX(-6%) scale(.96);filter:drop-shadow(8px 0 0 rgba(124,196,106,.6)) drop-shadow(-8px 0 0 rgba(216,245,162,.55))}56%{opacity:1;transform:translateX(4%)}}
+/* 基拉祈：许愿般摇曳 */
+@keyframes aWish{0%,100%{transform:rotate(-4deg) translateY(0)}50%{transform:rotate(4deg) translateY(-5%);filter:drop-shadow(0 0 12px #f5c542) drop-shadow(0 6px 8px rgba(50,38,8,.2))}}
+/* 代欧奇希斯：基因错位故障 */
+@keyframes aGlitch{0%,84%,100%{transform:none}86%{transform:translateX(-5%) skewX(8deg);filter:drop-shadow(-4px 0 0 #5ad1ff) drop-shadow(4px 0 0 #ff6a5a)}90%{transform:translateX(4%) skewX(-6deg)}94%{transform:translateX(-2%)}}
+/* 霏欧纳 / 玛纳霏：水中游动 */
+@keyframes aSwim{0%,100%{transform:translate(0,0) rotate(-3deg)}50%{transform:translate(4%,-6%) rotate(4deg)}}
+/* 达克莱伊：暗影明灭 */
+@keyframes aShade{0%,100%{opacity:1}50%{opacity:.5;transform:translateY(-3%) scale(1.03);filter:drop-shadow(0 0 16px rgba(20,0,40,1)) drop-shadow(0 0 6px #d6304a)}}
+/* 谢米：蹦跳 */
+@keyframes aHop{0%,60%,100%{transform:none}10%{transform:scale(1.08,.9)}25%{transform:translateY(-14%) scale(.95,1.06)}40%{transform:scale(1.06,.94)}50%{transform:none}}
+/* 阿尔宙斯：神圣升腾 */
+@keyframes aAscend{0%,100%{transform:none}50%{transform:translateY(-6%) scale(1.04);filter:drop-shadow(0 0 22px #fff3c4) drop-shadow(0 0 8px #f2c94c)}}
+/* 比克提尼：胜利跳跃 */
+@keyframes aVictory{0%,100%{transform:none}30%{transform:translateY(-16%) rotate(-8deg)}45%{transform:translateY(-18%) rotate(8deg)}60%{transform:scale(1.06,.94)}70%{transform:none}}
+/* 凯路迪欧：圣剑突进 */
+@keyframes aLunge{0%,68%,100%{transform:none}75%{transform:translateX(-6%) scale(.97)}82%{transform:translateX(9%) scale(1.04) skewX(-6deg);filter:drop-shadow(-10px 0 0 rgba(127,211,255,.6))}90%{transform:none}}
+/* 美洛耶塔：舞步旋转 */
+@keyframes aDance{0%,100%{transform:rotate(-8deg) translateX(-3%)}25%{transform:translateY(-6%)}50%{transform:rotate(8deg) translateX(3%) scaleX(-1)}75%{transform:translateY(-6%) scaleX(-1)}}
+/* 盖诺赛克特：锁定扫描 */
+@keyframes aScan{0%,100%{transform:none}20%{transform:translateX(-4%)}24%{filter:brightness(1.35) drop-shadow(0 0 8px #ff4d4d)}40%{transform:translateX(4%)}60%{transform:scale(1.03)}}
+/* 蒂安希：钻石折光 */
+@keyframes aShimmer{0%,40%,62%,100%{transform:none}50%{transform:scaleX(.1);filter:brightness(2.4) drop-shadow(0 0 12px #fff)}}
+/* 胡帕：穿过圆环消失又出现 */
+@keyframes aPortal{0%,40%,72%,100%{transform:none;opacity:1}50%{transform:scale(0) rotate(180deg);opacity:0}62%{transform:scale(1.15) rotate(360deg);opacity:1}}
+/* 波尔凯尼恩：蒸汽蓄力震颤 */
+@keyframes aTremble{0%,40%,100%{transform:none}8%{transform:translate(-1.5%,.5%)}16%{transform:translate(1.5%,-.5%)}24%{transform:translate(-1%,0)}70%{transform:translateY(-3%) scale(1.04);filter:drop-shadow(0 0 10px #ff5a3d)}}
+/* 玛机雅娜：机械式一顿一顿地点头 */
+@keyframes aTick{0%,100%{transform:none}25%{transform:rotate(-6deg)}50%{transform:none}75%{transform:rotate(6deg)}}
+/* 玛夏多：影中闪现 */
+@keyframes aDash{0%,62%,100%{transform:none;opacity:1}68%{transform:translateX(-30%);opacity:0}70%{transform:translateX(30%);opacity:0}80%{transform:translateX(-3%);opacity:1;filter:drop-shadow(8px 0 0 rgba(124,255,155,.5)) drop-shadow(16px 0 0 rgba(91,63,138,.4))}88%{transform:none}}
+/* 捷拉奥拉：雷电躁动 */
+@keyframes aJitter{0%,20%,65%,100%{transform:none}5%{transform:translate(2%,-1%)}10%{transform:translate(-2%,1%)}15%{filter:brightness(1.4) drop-shadow(0 0 16px #6ad7ff)}55%{transform:translateX(-1.5%)}60%{transform:translateX(1.5%)}}
+/* 美录坦 / 美录梅塔：液态金属晃动 */
+@keyframes aWobble{0%,100%{transform:none}25%{transform:scale(1.08,.92)}50%{transform:translateY(-3%) scale(.94,1.06)}75%{transform:scale(1.04,.96)}}
+/* 萨戮德：藤蔓摆荡 */
+@keyframes aSwing{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg) translateX(3%)}}
+/* 桃歹郎：不倒翁似的摇晃 */
+@keyframes aRock{0%,100%{transform:none}20%{transform:rotate(-10deg)}40%{transform:rotate(8deg)}60%{transform:rotate(-5deg)}80%{transform:rotate(2deg)}}
+
+/* 十连结果里的高光格子 */
+.bk[data-t="L"]::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(112deg,transparent 35%,rgba(255,226,140,.75) 50%,transparent 65%);
+  transform:translateX(-130%);animation:foilSweep 2.6s 1s ease-in-out infinite;
+}
+.bk[data-t="M"]{animation:dealIn .4s var(--ease) both, mythBorder 2.4s linear infinite;animation-delay:calc(var(--i) * 18ms), 0s}
+@keyframes mythBorder{
+  0%,100%{box-shadow:inset 0 0 0 2px #ff7ac8,0 0 12px -2px rgba(255,122,200,.7)}
+  33%{box-shadow:inset 0 0 0 2px #5ac8ff,0 0 12px -2px rgba(90,200,255,.7)}
+  66%{box-shadow:inset 0 0 0 2px #7dffb5,0 0 12px -2px rgba(125,255,181,.7)}
+}
