@@ -100,6 +100,20 @@ body::after{
 .chip:hover{border-color:var(--ink);background:#fffdf6}
 .chip-icon{width:34px;height:34px;padding:0;display:grid;place-items:center;font-size:14px}
 .chip[aria-pressed="true"]{background:var(--ink);color:var(--paper-hi);border-color:var(--ink)}
+/* 音效开关：开 = 实心墨色，关 = 描边淡色 + 喇叭打叉 */
+.chip-sound{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 12px 0 10px;white-space:nowrap;font:600 11.5px/1 var(--font-sans);letter-spacing:.04em}
+.chip-sound .snd-icon{width:16px;height:16px;flex:0 0 auto}
+.chip-sound .snd-text b{font-weight:700}
+.chip-sound .snd-off{display:none}
+.chip-sound.is-off{color:var(--muted)}
+.chip-sound.is-off .snd-on{display:none}
+.chip-sound.is-off .snd-off{display:inline}
+.chip-sound.is-off .snd-text b{text-decoration:line-through;text-decoration-thickness:1px}
+.brand-name{white-space:nowrap}
+@media (max-width:520px){
+  .top-right{gap:8px}
+  .chip-sound{padding:0 9px 0 8px;gap:4px}
+}
 
 /* ── stage / screens ──────────────────────────────────── */
 .stage{position:relative;z-index:2;flex:1;display:grid;place-items:center;padding:6px var(--side-pad) 12px;min-width:0}
@@ -715,6 +729,23 @@ dialog::backdrop{background:rgba(28,26,20,.45);backdrop-filter:blur(3px)}
 }
 .dc-shiny{background:linear-gradient(90deg,#f6d36b,#eda45a);color:#4a2f07}
 .dc-form{background:rgba(106,79,176,.12);color:#5b4796;box-shadow:inset 0 0 0 1px rgba(106,79,176,.3)}
+/* 形态标签按类别区分：MEGA 用超级进化标志的四色渐变，超极巨红，原始回归赭金，地区形态青绿 */
+.dc-form[data-f="mega"]{
+  background:linear-gradient(100deg,#f2a541,#e0566b 35%,#8c5bd6 68%,#3f8fd8);
+  color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.35),0 0 6px rgba(140,91,214,.35);
+  letter-spacing:.1em;text-shadow:0 1px 1px rgba(40,20,70,.35)
+}
+.dc-form[data-f="gmax"]{background:linear-gradient(100deg,#d8324c,#ff5f7e);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.3)}
+.dc-form[data-f="primal"]{background:linear-gradient(100deg,#a86b1f,#d9a441);color:#fff8e8;box-shadow:inset 0 0 0 1px rgba(255,240,200,.35)}
+.dc-form[data-f="alola"],.dc-form[data-f="galar"],.dc-form[data-f="hisui"],.dc-form[data-f="paldea"]{background:rgba(42,140,122,.13);color:#1f6f61;box-shadow:inset 0 0 0 1px rgba(42,140,122,.35)}
+.dex-form-mark[data-f="mega"]{background:linear-gradient(100deg,#f2a541,#e0566b 40%,#8c5bd6 75%,#3f8fd8);color:#fff;font-weight:700}
+.dex-form-mark[data-f="gmax"]{background:#d8324c;color:#fff}
+.dex-form-mark[data-f="primal"]{background:#b98030;color:#fff8e8}
+.dex-form-mark[data-f="alola"],.dex-form-mark[data-f="galar"],.dex-form-mark[data-f="hisui"],.dex-form-mark[data-f="paldea"]{background:rgba(42,140,122,.16);color:#1f6f61}
+.card-info .ci-wide{grid-column:1 / -1}
+.card-info .ci-wide dt{flex:0 0 auto}
+.card-info .ci-wide dd{white-space:normal}
+.ci-note{display:block;margin-top:3px;font-size:11px;color:var(--muted);font-weight:400}
 .pcard.shiny.flipped{filter:drop-shadow(0 0 14px rgba(232,186,80,.85)) drop-shadow(0 0 34px rgba(232,186,80,.65))}
 .dex-cell.form{background:rgba(106,79,176,.07)}
 .dex-cell.has-shiny{box-shadow:inset 0 0 0 1px rgba(216,180,92,.55)}
@@ -1276,3 +1307,11 @@ dialog::backdrop{background:rgba(28,26,20,.45);backdrop-filter:blur(3px)}
   .showcase-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 
+
+.game-input,.dex-pages .chip,#saveMenu,#dlgSlots .chip{font:inherit;color:inherit;border:1px solid currentColor;border-radius:.5rem;background:var(--paper,#fff);padding:.4rem .7rem}
+#dexSearch{width:min(100%,25rem);margin-bottom:.6rem}
+.dex-pages,.slot-row{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;padding:.7rem 0}
+.dex-pages{justify-content:center}
+#dlgSlots{padding:1.2rem}
+.slot-row{border-bottom:1px solid #aaa}
+.slot-row span{flex:1}
