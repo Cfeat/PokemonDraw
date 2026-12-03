@@ -1366,7 +1366,8 @@ dialog::backdrop{background:rgba(28,26,20,.45);backdrop-filter:blur(3px)}
 .stats-body{padding:16px clamp(14px,4vw,24px) 22px}
 .stats-body h4{font:600 15px var(--font-serif);margin:16px 0 8px}
 .luck-strip{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 16px;background:var(--paper);border-block:1px solid var(--line);font:12px var(--font-mono)}
-.luck-badge{font-size:clamp(28px,6vw,45px);line-height:1.2}
+.luck-strip > span{min-width:0;overflow-wrap:anywhere}
+.luck-badge{font-size:clamp(20px,5vw,32px);line-height:1.2}
 .luck-badge[data-rank="4"]{font-family:KaiTi,STKaiti,serif;color:#b33725;transform:rotate(-7deg);border:3px double;padding:0 7px}
 .luck-badge[data-rank="3"]{font-family:Georgia,serif;font-style:italic;font-weight:bold;color:#986321;text-shadow:1px 1px #e4c593}
 .luck-badge[data-rank="2"]{font-family:SimSun,serif;color:#356e64;letter-spacing:.09em}
