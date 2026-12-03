@@ -544,7 +544,7 @@ dialog::backdrop{background:rgba(28,26,20,.45);backdrop-filter:blur(3px)}
   display:flex;gap:4px;padding:7px;border-radius:999px;
   background:rgba(250,247,238,.94);border:1px solid var(--line);
   box-shadow:0 18px 40px -24px rgba(20,18,12,.55);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
-  width:min(420px,calc(100vw - 24px - var(--safe-l) - var(--safe-r)));
+  width:min(480px,calc(100vw - 24px - var(--safe-l) - var(--safe-r)));
 }
 .tab{
   flex:1;border:none;background:transparent;color:var(--muted);cursor:pointer;
@@ -1107,4 +1107,102 @@ dialog::backdrop{background:rgba(28,26,20,.45);backdrop-filter:blur(3px)}
   0%,100%{box-shadow:inset 0 0 0 2px #ff7ac8,0 0 12px -2px rgba(255,122,200,.7)}
   33%{box-shadow:inset 0 0 0 2px #5ac8ff,0 0 12px -2px rgba(90,200,255,.7)}
   66%{box-shadow:inset 0 0 0 2px #7dffb5,0 0 12px -2px rgba(125,255,181,.7)}
+}
+
+/* ============================================================
+   异色：银蓝冷光，与传说的暖金区分开；标识只用一个小 ✦
+   ============================================================ */
+.dcard.shiny{
+  background:linear-gradient(160deg,#fbfdff 0%,#eef5fb 52%,#dde9f4 100%);
+  border-color:#a9c3da;
+  box-shadow:inset 0 0 0 1px #d3e3f1, 0 0 22px -10px rgba(120,170,215,.7);
+}
+.dcard.shiny .dc-name{color:#22384c}
+.dcard.shiny .dc-sprite{filter:drop-shadow(0 0 6px rgba(170,215,255,.7)) drop-shadow(0 6px 8px rgba(30,50,70,.2))}
+.dc-shiny{background:transparent;color:#5b7f9c;box-shadow:inset 0 0 0 1px rgba(110,150,185,.45)}
+.dc-shiny-mark{font-style:normal;margin-left:.35em;color:#6fa6d6;text-shadow:0 0 4px rgba(170,215,255,.9)}
+.pcard.shiny.flipped{filter:drop-shadow(0 0 12px rgba(160,210,255,.8)) drop-shadow(0 0 28px rgba(200,230,255,.55))}
+.pcard.flipped.shiny::after{border-color:rgba(160,210,255,.95)}
+.pcard.flipped.shiny:not([data-fx]) .face.front{background:linear-gradient(135deg,#9fb6cb,#ffffff 30%,#c4d6e6 50%,#ffffff 70%,#9fb6cb);background-size:300% 300%;animation:holoShift 4.5s linear infinite}
+.pcard.flipped.shiny:not([data-fx="myth"]) .face.front::after{
+  background:linear-gradient(120deg, transparent 30%, rgba(255,255,255,.85) 46%, rgba(180,225,255,.6) 52%, transparent 66%);
+  background-size:260% 260%;mix-blend-mode:screen;opacity:.55;animation:holoShift 2.8s linear infinite;
+}
+.pcard.flipped.shiny:not([data-fx]) .dc-sprite{animation:aShinyIn .9s .45s both}
+@keyframes aShinyIn{
+  0%{transform:scale(.9);filter:brightness(2.6) drop-shadow(0 0 14px #fff)}
+  40%{transform:scale(1.06);filter:brightness(1.5) drop-shadow(0 0 12px #bfe6ff)}
+  100%{transform:none;filter:drop-shadow(0 0 6px rgba(170,215,255,.7)) drop-shadow(0 6px 8px rgba(30,50,70,.2))}
+}
+.fx-sparkle{
+  background:var(--pc);filter:drop-shadow(0 0 2px #fff) drop-shadow(0 0 4px #9fd8ff);
+  clip-path:polygon(50% 0,58% 42%,100% 50%,58% 58%,50% 100%,42% 58%,0 50%,42% 42%);
+}
+/* 三连十字星：翻开后依次闪现，之后每隔几秒再闪一次 */
+.shiny-burst{position:absolute;inset:0;pointer-events:none}
+.shiny-burst b{
+  position:absolute;width:24cqw;height:24cqw;margin:-12cqw 0 0 -12cqw;opacity:0;
+  background:radial-gradient(circle,#fff 0 14%,#cfeaff 24%,#7fbfff 40%,rgba(127,191,255,0) 60%);
+  clip-path:polygon(50% 0,57% 43%,100% 50%,57% 57%,50% 100%,43% 57%,0 50%,43% 43%);
+}
+.shiny-burst b:nth-child(1){left:28%;top:28%}
+.shiny-burst b:nth-child(2){left:74%;top:36%;width:18cqw;height:18cqw;margin:-9cqw 0 0 -9cqw}
+.shiny-burst b:nth-child(3){left:42%;top:72%;width:15cqw;height:15cqw;margin:-7.5cqw 0 0 -7.5cqw}
+.pcard.flipped .shiny-burst b{animation:shinyPop 3.2s .55s ease-out infinite}
+.pcard.flipped .shiny-burst b:nth-child(2){animation-delay:.72s}
+.pcard.flipped .shiny-burst b:nth-child(3){animation-delay:.89s}
+@keyframes shinyPop{
+  0%{opacity:0;transform:scale(0) rotate(0)}
+  6%{opacity:1;transform:scale(1.15) rotate(20deg)}
+  14%{opacity:0;transform:scale(.2) rotate(45deg)}
+  100%{opacity:0;transform:scale(0)}
+}
+.loot-shiny{background:linear-gradient(90deg,#f2f7fc,#e2eef8);border-color:#a9c3da}
+.loot-shiny i{background:#7fb2dc}
+.hit-shiny{background:rgba(255,255,255,.9);color:#5f9ccf;box-shadow:inset 0 0 0 1px #a9c3da;font-size:9px;padding:2px 4px}
+.bk.shiny{box-shadow:inset 0 0 0 1.5px #a9c3da;background:#f3f8fc}
+.dex-cell.has-shiny{box-shadow:inset 0 0 0 1px rgba(140,180,215,.55)}
+.dex-shiny-mark{background:rgba(170,210,240,.3);color:#5f9ccf}
+
+/* 十连格子可点开详情；翻开的牌可点开详情 */
+.bk{font:inherit;color:inherit;cursor:pointer;text-align:center;width:100%;transition:transform .2s var(--ease)}
+.bk:hover{transform:translateY(-2px)}
+.bk:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.pcard.flipped{cursor:zoom-in}
+
+/* 卡牌详情 */
+.card-info{margin:12px auto 4px;max-width:300px;display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;font-size:12.5px}
+.card-info div{display:flex;justify-content:space-between;gap:8px;border-bottom:1px dashed rgba(20,21,25,.1);padding:4px 0;min-width:0}
+.card-info dt{color:var(--muted)}
+.card-info dd{margin:0;font-weight:600;text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sheet-actions{gap:10px}
+
+/* 橱窗 */
+.showcase-grid{
+  width:100%;max-width:980px;margin:0 auto;padding-bottom:20px;
+  display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(8px,1.6vw,16px);
+}
+.showcase-slot{
+  aspect-ratio:733/1024;border-radius:10px;padding:5px;background:#efe9d8;border:none;font:inherit;color:inherit;
+  cursor:pointer;container-type:inline-size;box-shadow:0 18px 30px -22px rgba(20,18,12,.7);
+  animation:dealIn .45s var(--ease) both;animation-delay:calc(var(--i) * 60ms);transition:transform .25s var(--ease);
+}
+.showcase-slot:hover{transform:translateY(-4px)}
+.showcase-slot .dcard{padding:4.4cqw 4.4cqw 5cqw}
+.showcase-slot .dc-head{font-size:clamp(7px,4.2cqw,13px)}
+.showcase-slot .dc-name{font-size:clamp(12px,7.6cqw,22px);margin-bottom:3cqw}
+.showcase-slot .dc-meta{font-size:clamp(7px,4.2cqw,12px);gap:2cqw}
+.showcase-slot .dtype{font-size:clamp(7px,4cqw,11px);padding:1.4cqw 2.8cqw}
+.showcase-slot .dc-art{min-height:0}
+.showcase-slot.is-empty{
+  cursor:default;background:rgba(255,255,255,.35);border:1.5px dashed var(--line);box-shadow:none;
+  display:grid;place-items:center;color:var(--muted);font:11px/1 var(--font-mono);letter-spacing:.08em;
+}
+.showcase-slot.is-empty:hover{transform:none}
+.showcase-slot[data-shiny="1"]{background:linear-gradient(135deg,#c4d6e6,#ffffff 50%,#c4d6e6)}
+@media (max-width:720px){
+  .showcase-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (max-width:420px){
+  .showcase-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
