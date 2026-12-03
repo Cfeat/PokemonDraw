@@ -1308,7 +1308,7 @@ dialog::backdrop{background:rgba(28,26,20,.45);backdrop-filter:blur(3px)}
 }
 
 
-.game-input,.dex-pages .chip,#saveMenu,#dlgSlots .chip{font:inherit;color:inherit;border:1px solid currentColor;border-radius:.5rem;background:var(--paper,#fff);padding:.4rem .7rem}
+.game-input{font:inherit;color:inherit;border:1px solid currentColor;border-radius:.5rem;background:var(--paper,#fff);padding:.4rem .7rem}
 #dexSearch{width:min(100%,25rem);margin-bottom:.6rem}
 .dex-pages,.slot-row{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;padding:.7rem 0}
 .dex-pages{justify-content:center}
@@ -1321,7 +1321,7 @@ dialog::backdrop{background:rgba(28,26,20,.45);backdrop-filter:blur(3px)}
 #dexSearch{width:min(48%,24rem);margin:0}
 #cabinetList{width:100%;display:grid;gap:22px}
 #cabinetList .showcase-cabinet{width:min(100%,980px);margin:auto}
-#saveMenu,#groupPage{white-space:nowrap;border:1px solid var(--line);border-radius:999px;font:600 12px var(--font-sans);padding:8px 12px}
+#groupPage{white-space:nowrap;border:1px solid var(--line);border-radius:999px;font:600 12px var(--font-sans);padding:8px 12px}
 .cab-lock{display:block;position:relative;width:18px;height:14px;border:2px solid currentColor;border-radius:3px;margin:12px auto 5px}
 .cab-lock:before{content:'';position:absolute;bottom:10px;left:2px;width:7px;height:9px;border:2px solid currentColor;border-bottom:0;border-radius:8px 8px 0 0}
 @media(max-width:620px){.top{flex-wrap:wrap}.top-right{margin-left:auto;gap:5px}.counters{flex:1}.top-right .chip{flex-shrink:0}}
@@ -1383,3 +1383,6 @@ dialog::backdrop{background:rgba(28,26,20,.45);backdrop-filter:blur(3px)}
 .hit-track{height:5px;border-radius:4px;overflow:hidden;background:var(--line);margin:5px 0 11px}
 .hit-track i{display:block;height:100%}
 .luck-rules{margin-top:14px;line-height:1.6}.luck-rules summary{cursor:pointer}
+
+#saveMenu{white-space:nowrap}
+#bulkMore[hidden]{display:none}
