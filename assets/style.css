@@ -364,6 +364,8 @@ h1{
 .bk[data-r="SIR"]{box-shadow:0 0 0 2px rgba(240,200,90,.8)}
 .bk[data-r="MHR"]{box-shadow:0 0 0 2px rgba(255,215,106,.95)}
 .reveal-actions--bulk{margin-top:10px}
+#btnBulkNext{flex-direction:column;justify-content:center;gap:5px}
+#bulkNextHint{font-size:11px;line-height:1.2;color:inherit;opacity:.85;letter-spacing:.02em}
 
 /* ── sheets / dialogs ─────────────────────────────────── */
 dialog.sheet{
