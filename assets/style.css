@@ -1353,3 +1353,9 @@ dialog::backdrop{background:rgba(28,26,20,.45);backdrop-filter:blur(3px)}
 .odds-table th,.odds-table td{padding:6px 3px;text-align:right;border-bottom:1px solid var(--line)}
 .odds-table th:first-child{text-align:left}
 .odds-table thead{background:var(--paper)}
+
+.wheel-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.wheel-actions .btn{min-width:0;padding-inline:4px}
+.wheel-summary{width:100%}
+.wheel-summary ul{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:5px 12px;padding:0;margin:8px 0 0}
+.wheel-summary li{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:3px 0;font-size:12px}
