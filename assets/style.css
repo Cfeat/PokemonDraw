@@ -1359,3 +1359,27 @@ dialog::backdrop{background:rgba(28,26,20,.45);backdrop-filter:blur(3px)}
 .wheel-summary{width:100%}
 .wheel-summary ul{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:5px 12px;padding:0;margin:8px 0 0}
 .wheel-summary li{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:3px 0;font-size:12px}
+
+.stats-body{padding:16px clamp(14px,4vw,24px) 22px}
+.stats-body h4{font:600 15px var(--font-serif);margin:16px 0 8px}
+.luck-strip{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 16px;background:var(--paper);border-block:1px solid var(--line);font:12px var(--font-mono)}
+#luckBadge{font-size:clamp(28px,6vw,45px);line-height:1.2}
+#luckBadge[data-rank="4"]{font-family:KaiTi,STKaiti,serif;color:#b33725;transform:rotate(-7deg);border:3px double;padding:0 7px}
+#luckBadge[data-rank="3"]{font:bold italic 34px Georgia,serif;color:#986321;text-shadow:1px 1px #e4c593}
+#luckBadge[data-rank="2"]{font-family:SimSun,serif;color:#356e64;letter-spacing:.09em}
+#luckBadge[data-rank="1"]{font-family:var(--font-mono);color:#586a99;letter-spacing:.13em}
+#luckBadge[data-rank="0"]{font-family:FangSong,STFangsong,serif;color:#805367;transform:rotate(3deg);border-bottom:3px dashed}
+#luckBadge[data-rank="empty"]{color:var(--muted);font-size:24px}
+.draw-distribution{display:grid;grid-template-columns:minmax(90px,125px) 1fr;gap:20px;align-items:center}
+#drawRing{aspect-ratio:1;border-radius:50%;display:grid;place-items:center}
+#drawRing span{width:68%;aspect-ratio:1;border-radius:50%;background:var(--paper-hi);display:flex;align-items:center;justify-content:center;flex-direction:column;font:11px var(--font-sans)}
+#drawRing b{font:600 clamp(15px,4vw,21px) var(--font-mono)}
+#rarityLegend,#specialHits{list-style:none;padding:0;margin:0}
+#rarityLegend li,#specialHits li>div:first-child{display:flex;align-items:center;gap:6px;font-size:12px}
+#rarityLegend li{padding:2px 0}
+#rarityLegend i{background:var(--tier);width:9px;height:9px;border-radius:2px}
+#rarityLegend b,#specialHits strong{margin-left:auto;font-family:var(--font-mono)}
+#specialHits small,.luck-rules{color:var(--muted);font-size:11px}
+.hit-track{height:5px;border-radius:4px;overflow:hidden;background:var(--line);margin:5px 0 11px}
+.hit-track i{display:block;height:100%}
+.luck-rules{margin-top:14px;line-height:1.6}.luck-rules summary{cursor:pointer}
