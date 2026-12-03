@@ -1312,8 +1312,9 @@ dialog::backdrop{background:rgba(28,26,20,.45);backdrop-filter:blur(3px)}
 #dexSearch{width:min(100%,25rem);margin-bottom:.6rem}
 .dex-pages,.slot-row{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;padding:.7rem 0}
 .dex-pages{justify-content:center}
-#dlgSlots{padding:1.2rem}
-.slot-row{border-bottom:1px solid #aaa}
+.slot-row{border-bottom:1px solid var(--line)}
+.slot-row .link{margin:0}
+.slot-row .btn{justify-content:center}
 .slot-row span{flex:1}
 
 .dex-heading,.cabinet-heading{display:flex;align-items:center;gap:12px}
@@ -1354,8 +1355,8 @@ dialog::backdrop{background:rgba(28,26,20,.45);backdrop-filter:blur(3px)}
 .odds-table th:first-child{text-align:left}
 .odds-table thead{background:var(--paper)}
 
-.wheel-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
-.wheel-actions .btn{min-width:0;padding-inline:4px}
+.wheel-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.wheel-actions .btn{min-width:0;padding-inline:8px;justify-content:center;white-space:nowrap}
 .wheel-summary{width:100%}
 .wheel-summary ul{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:5px 12px;padding:0;margin:8px 0 0}
 .wheel-summary li{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:3px 0;font-size:12px}
@@ -1386,3 +1387,22 @@ dialog::backdrop{background:rgba(28,26,20,.45);backdrop-filter:blur(3px)}
 
 #saveMenu{white-space:nowrap}
 #bulkMore[hidden]{display:none}
+
+.home-tools{display:flex;justify-content:center;gap:12px}
+#redeemForm .btn{justify-content:center}
+.btn:focus-visible,.chip:focus-visible,.link:focus-visible,#wheelHelp summary:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+@media(max-width:620px){
+  .top-right,.cabinet-heading,.slot-row{gap:8px}
+  .cabinet-heading{flex-wrap:wrap}
+  .home-tools .link{margin-top:0}
+  .home-tools .link,.top-right .chip,.cabinet-heading .btn,.wheel-actions .btn,.slot-row button,
+  .sheet-actions .btn,.activity-body .btn,.dex-pages .chip,#bulkMore,#groupPage,#groupCard{min-height:44px}
+  .slot-row button,.sheet-x{min-width:44px}
+  .sheet-x{width:44px;height:44px;top:6px;right:6px}
+  #wheelHelp summary{width:44px;height:44px;background:transparent;border:none;position:relative}
+  #wheelHelp summary:after{content:'';position:absolute;inset:9px;border:1px solid var(--line);border-radius:50%}
+  .wheel-heading{align-items:center}
+  .wheel-heading h3{margin:0}
+  .slot-row .link-danger{margin:0}
+  #viewMarket .market-card .btn,#viewMarket .market-claim{min-height:44px}
+}
