@@ -1411,3 +1411,15 @@ dialog::backdrop{background:rgba(28,26,20,.45);backdrop-filter:blur(3px)}
 }
 
 .luck-strip + .luck-strip{border-top:0}.luck-badge{flex-shrink:0}
+
+.stats-history-head{display:flex;align-items:center;gap:12px;padding-right:32px}
+.stats-history-head h3{margin:0}
+#historyList{list-style:none;margin:0;padding:0}
+.history-card{display:grid;grid-template-columns:44px minmax(0,1fr) auto;align-items:center;gap:8px;width:100%;padding:6px 0;text-align:left;font:inherit;color:inherit;background:none;border:0;border-bottom:1px solid var(--line);cursor:pointer}
+.history-card:hover,.history-card:focus-visible{background:var(--paper)}
+.history-card img{object-fit:contain;image-rendering:pixelated}
+.history-card strong,.history-card small{display:block;overflow-wrap:anywhere}
+.history-card strong{font:600 14px var(--font-sans)}
+.history-card small,.history-number{font-size:11px;color:var(--muted)}
+.history-number{font-family:var(--font-mono);border-bottom:2px solid var(--tier)}
+@media(max-width:620px){#openHistory{min-height:44px}}
