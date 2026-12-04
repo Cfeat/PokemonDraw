@@ -1423,3 +1423,39 @@ dialog::backdrop{background:rgba(28,26,20,.45);backdrop-filter:blur(3px)}
 .history-card small,.history-number{font-size:11px;color:var(--muted)}
 .history-number{font-family:var(--font-mono);border-bottom:2px solid var(--tier)}
 @media(max-width:620px){#openHistory{min-height:44px}}
+
+
+/* Keep batch results and the navigation in separate viewport rows. */
+body.bulk-results {
+  height: 100vh;
+  height: 100dvh;
+  padding-bottom: calc(10px + var(--safe-b));
+}
+.bulk-results .stage {
+  display: block;
+  min-height: 0;
+  overflow-y: auto;
+  padding-bottom: 8px;
+}
+.bulk-results #viewHome,
+.bulk-results .screen-bulk { height: 100%; }
+.bulk-results .bulk-grid {
+  min-height: 84px;
+  max-height: none;
+  flex: 0 1 auto;
+  align-content: start;
+}
+.bulk-results .bulk-head,
+.bulk-results #bulkMore,
+.bulk-results .reveal-actions { flex: none; }
+.bulk-results .tabbar {
+  position: relative;
+  inset: auto;
+  transform: none;
+  align-self: center;
+  flex: none;
+}
+@media (max-height: 480px) {
+  .bulk-results .bulk-grid { min-height: 48px; margin-block: 4px; }
+  .bulk-results .reveal-actions { margin-top: 2px; }
+}
