@@ -1440,6 +1440,7 @@ body.bulk-results {
 .bulk-results #viewHome,
 .bulk-results .screen-bulk { height: 100%; }
 .bulk-results .bulk-grid {
+  grid-auto-rows: max-content;
   min-height: 84px;
   max-height: none;
   flex: 0 1 auto;
